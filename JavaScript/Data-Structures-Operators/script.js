@@ -1,6 +1,5 @@
 'use strict';
 
-/*
 // Data needed for a later exercise
 const flights =
   '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
@@ -49,15 +48,60 @@ const restaurant = {
       close: 24,
     },
   },
+
+  orderDelivery: function ({starterIndex = 1, mainIndex = 0, time = '20:00', address}){
+    console.log(`Oeder received! ${this.starterMenu[starterIndex]} and 
+      ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}`);
+  },
 };
 
+restaurant.orderDelivery({
+  time: '22.30',
+  address: 'Rio De Janerio',
+  mainIndex: 2,
+  starterIndex: 2,
+});
 
-const arr = [2,3,4];
-const a = arr[0];
-const b = arr[1];
-const c = arr[2];
+restaurant.orderDelivery({
+  address: 'Rio De Janerio',
+  starterIndex: 1,
+});
 
-*/
+const {name, openingHours, categories} = restaurant;
+console.log(name, openingHours, categories);
+
+const {
+  name: restaurantName, 
+  openingHours: hours, 
+  categories: tags
+} = restaurant;
+console.log(restaurantName, hours, tags);
+
+// Default values
+const {menu = [], starterMenu: starters = [] } = restaurant;
+console.log(menu, starters);
+
+// Mutating variables
+let a = 111;
+let b = 999;
+const obj = {a: 23, b: 7, c: 14};
+({a, b} = obj); 
+console.log(a, b); //23 7
+
+// Nested Objects
+const {
+  fri: {open: o, close: c},
+} = openingHours;
+console.log(o, c); //11 23
+
+///////////////////////////////////////////////
+//Destructuring Array
+// const arr = [2,3,4];
+// const a = arr[0];
+// const b = arr[1];
+// const c = arr[2];
+
+
 
 //destructuring array - allows elements of an array to be assigned to 
 // individual variables based on their positions.
@@ -98,6 +142,9 @@ const [m = 1, n = 1, o = 1] = [8, 9];
 console.log(m, n, o); //8 9 1
 */
 
+
+/*
+/////////////////////////////////////
 //ASSIGNMENT
 
 const books = [
@@ -306,3 +353,4 @@ const [[, rating], [, ratingsCount]] = ratings;
 
 const ratingStars = [63405, 1808];
 const [fiveStarRatings, oneStarRatings, threeStarRatings = 0] = ratingStars;
+*/
