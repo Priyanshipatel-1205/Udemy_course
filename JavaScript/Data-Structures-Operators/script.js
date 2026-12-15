@@ -53,8 +53,154 @@ const restaurant = {
     console.log(`Oeder received! ${this.starterMenu[starterIndex]} and 
       ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}`);
   },
+
+  orderPasta: function(ing1, ing2, ing3){
+    console.log(`Here is your delicious pasta with ${ing1}, ${ing2}, and ${ing3}`)
+  },
+
+  orderPizza: function(mainIngredient, ...otherIngredients){
+    console.log(mainIngredient);
+    console.log(otherIngredients);
+  },
 };
 
+// Use ANY datatype, return ANY datatype and short-circuiting
+
+// Short - circuiting = if the first value is truly value, then it will return the first value,
+// it will not check ohter operand 
+
+console.log('------OR------');
+
+console.log(3 || 'Jonas'); // 3
+console.log('' || 'Jonas'); // Jonas because '' is a falsy value
+console.log(true || 0); // true
+console.log(undefined || null); // null because undefined is a falsy value
+
+console.log(undefined || 0 || '' || 'Hello' || 23 || null); //Hello because it is first truly value
+
+restaurant.numGuests = 23
+const guests1 = restaurant.numGuests ? restaurant.numGuests : 10;
+console.log(guests1);
+
+const guests2 = restaurant.numGuests || 10;
+console.log(guests2)
+
+console.log('------AND------');
+// if the first value is falsy, then immediately return that falsy value
+console.log(0 && 'Jonas'); // Jonas
+// when the value is truly, evaluation is continued and then simply last value is returned
+console.log(7 && 'Jonas');
+
+console.log('Hello' && 23 && null && 'jonas'); //null
+
+// Practical example
+if (restaurant.orderPizza){
+  restaurant.orderPizza('mushrooms', 'spinach');
+}
+
+restaurant.orderPizza && restaurant.orderPizza('mushrooms', 'spinach');
+
+/*
+///////////////////////////////////////
+// Rest Pattern and Parameters
+// 1) Destructuring
+
+// SPREAD, because on RIGHT side of assignment operator (=)
+const arr = [1, 2, ...[3, 4]];
+
+//REST, because on LEFT side of assignment operator (=)
+const [a, b, ...others] = [1, 2, 3, 4, 5];
+console.log(a, b, others); // 1 2 [3, 4, 5]
+
+const [pizza, , risotto, ...otherFood] = [...restaurant.mainMenu, ...restaurant.starterMenu];
+console.log(pizza, risotto, otherFood);
+
+// Objects
+const {sat, ...weekdays} = restaurant.openingHours;
+console.log(weekdays);
+
+// 2) Functions
+
+const add = function(...numbers){ //unpack the elements
+  let sum = 0;
+  for (let i = 0; i <numbers.length; i++)
+  {
+    sum += numbers[i];
+  }
+  console.log(sum);
+};
+
+add(2, 3);
+add(5, 2, 4, 3);
+add(1, 2, 3, 4, 5, 6,3);
+
+const x = [23, 4, 1];
+add(...x); //pack the elements
+
+restaurant.orderPizza('mushrooms', 'onion', 'olives', 'corn', 'pepper');
+restaurant.orderPizza('mushrooms');
+*/
+
+/*
+///////////////////////////////////////////////////
+// The Spread Operator (...) - to build new arrays and 
+// to pass multiple values in a function
+// to expand array into individual elements
+
+const arr = [7, 8, 9];
+const badNewArr = [1, 2, arr[0], arr[1], arr[2]]; // [1, 2, 7, 8, 9]
+console.log(badNewArr);
+
+const newArr = [1, 2, ...arr]; // [1, 2, 7, 8, 9]
+console.log(newArr);
+
+console.log(...newArr); // display the elements individually - 1 2 7 8 9
+
+const newMenu = [...restaurant.mainMenu, 'Gnocci'];
+console.log(newMenu);
+
+// Copy array
+const mainMenuCopy = [...restaurant.mainMenu];
+
+// Join 2 arrays
+const menu = [...restaurant.mainMenu, ...restaurant.starterMenu];
+console.log(menu);
+
+// Iterables: arrays, strings, maps, sets, NOT objects
+const str = 'Jonas';
+const letters = [...str, ' ', 'S.'];
+console.log(letters);
+console.log(...str); //J 0 n a s
+// console.log(`{...str} Schmedtmann`); //error - unexpected token (...)
+
+// Real world examples
+const ingredients = [
+  // prompt("Let\'s make pasta! Ingredient 1?"),
+  // prompt("Ingredient 2?"), 
+  // prompt("Ingredient 3?")
+  ];
+console.log(ingredients);
+
+restaurant.orderPasta(ingredients[0], ingredients[1], ingredients[2]);
+restaurant.orderPasta(...ingredients);
+
+// Objects
+const newRestaurant = {
+  founded: 1998,
+  ...restaurant,
+  founder: 'Galileo'
+};
+console.log(newRestaurant);
+
+const restaurantCopy = {...restaurant};
+restaurantCopy.name = 'Ristorante Roma';
+console.log(restaurantCopy.name);
+console.log(restaurant.name);
+*/
+
+/*
+/////////////////////////////////////////
+// Destructuring Objects
 restaurant.orderDelivery({
   time: '22.30',
   address: 'Rio De Janerio',
@@ -93,6 +239,7 @@ const {
   fri: {open: o, close: c},
 } = openingHours;
 console.log(o, c); //11 23
+*/
 
 ///////////////////////////////////////////////
 //Destructuring Array
