@@ -64,6 +64,17 @@ const restaurant = {
   },
 };
 
+// restaurant.numGuests = 0;
+const guests = restaurant.numGuests || 10;
+console.log(guests);
+
+// Nullish: null and undefined (NOT 0 OR '')
+const guestCorrect = restaurant.numGuests ?? 10;
+console.log(guestCorrect);
+
+/*
+///////////////////////////////////
+// Short Circuiting (&& and ||)
 // Use ANY datatype, return ANY datatype and short-circuiting
 
 // Short - circuiting = if the first value is truly value, then it will return the first value,
@@ -99,6 +110,7 @@ if (restaurant.orderPizza){
 }
 
 restaurant.orderPizza && restaurant.orderPizza('mushrooms', 'spinach');
+*/
 
 /*
 ///////////////////////////////////////
@@ -247,7 +259,6 @@ console.log(o, c); //11 23
 // const a = arr[0];
 // const b = arr[1];
 // const c = arr[2];
-
 
 
 //destructuring array - allows elements of an array to be assigned to 
